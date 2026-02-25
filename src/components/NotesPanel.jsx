@@ -5,7 +5,10 @@ import emptyArt from '../assets/image-removebg-preview 1.png'
 export default function NotesPanel({ group, notes, onAddNote, showBack, onBack }) {
   const [text, setText] = useState('')
   const listRef = useRef(null)
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  const DT_FMT = {
+    date: new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+    time: new Intl.DateTimeFormat('en', { hour: 'numeric', minute: '2-digit', hour12: true })
+  }
 
   useEffect(() => {
     const el = listRef.current
@@ -23,15 +26,7 @@ export default function NotesPanel({ group, notes, onAddNote, showBack, onBack }
 
   function formatDateTime(ts) {
     const d = new Date(ts)
-    const day = d.getDate()
-    const mon = months[d.getMonth()]
-    const year = d.getFullYear()
-    let h = d.getHours()
-    const m = String(d.getMinutes()).padStart(2, '0')
-    const ampm = h >= 12 ? 'PM' : 'AM'
-    h = h % 12
-    if (h === 0) h = 12
-    return `${day} ${mon} ${year} | ${h}:${m} ${ampm}`
+    return `${DT_FMT.date.format(d)} • ${DT_FMT.time.format(d)}`
   }
 
   if (!group) {

@@ -1,25 +1,25 @@
 import { useEffect, useMemo, useState } from 'react'
 import './index.css'
-import { computeInitials, generateId, loadGroups, loadNotesMap, saveGroups, saveNotesMap } from './storage'
+import { computeInitials, generateId, getGroups, getNotesIndex, setGroups as persistGroups, setNotesIndex as persistNotes } from './storage'
 import GroupList from './components/GroupList'
 import GroupPopup from './components/GroupPopup'
 import NotesPanel from './components/NotesPanel'
 
 export default function App() {
-  const [groups, setGroups] = useState(() => loadGroups())
-  const [notesMap, setNotesMap] = useState(() => loadNotesMap())
-  const [selectedId, setSelectedId] = useState(null)
+  const [groups, setGroups] = useState(() => getGroups())
+  const [notesIndex, setNotesIndex] = useState(() => getNotesIndex())
+  const [activeGroupId, setActiveGroupId] = useState(null)
   const [openPopup, setOpenPopup] = useState(false)
   const [mobileMode, setMobileMode] = useState(() => window.innerWidth <= 900)
   const [mobileView, setMobileView] = useState('list')
 
   useEffect(() => {
-    saveGroups(groups)
+    persistGroups(groups)
   }, [groups])
 
   useEffect(() => {
-    saveNotesMap(notesMap)
-  }, [notesMap])
+    persistNotes(notesIndex)
+  }, [notesIndex])
 
   useEffect(() => {
     function onResize() {
@@ -34,8 +34,8 @@ export default function App() {
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  const selectedGroup = useMemo(() => groups.find(g => g.id === selectedId) || null, [groups, selectedId])
-  const selectedNotes = useMemo(() => notesMap[selectedId] || [], [notesMap, selectedId])
+  const activeGroup = useMemo(() => groups.find(g => g.id === activeGroupId) || null, [groups, activeGroupId])
+  const activeNotes = useMemo(() => notesIndex[activeGroupId] || [], [notesIndex, activeGroupId])
 
   function addGroup(name, color) {
     const id = generateId()
@@ -46,16 +46,16 @@ export default function App() {
   }
 
   function addNote(content) {
-    if (!selectedGroup) return
+    if (!activeGroup) return
     const now = Date.now()
     const n = { id: generateId(), content, createdAt: now, updatedAt: now }
-    const list = [...(notesMap[selectedId] || []), n]
-    const next = { ...notesMap, [selectedId]: list }
-    setNotesMap(next)
+    const list = [...(notesIndex[activeGroupId] || []), n]
+    const next = { ...notesIndex, [activeGroupId]: list }
+    setNotesIndex(next)
   }
 
   function onSelectGroup(id) {
-    setSelectedId(id)
+    setActiveGroupId(id)
     if (mobileMode) {
       setMobileView('notes')
     }
@@ -66,15 +66,15 @@ export default function App() {
       <div className={'sidebar-pane' + (mobileMode && mobileView === 'notes' ? ' mobile-hidden' : '')}>
         <GroupList
           groups={groups}
-          selectedGroupId={selectedId}
+          selectedGroupId={activeGroupId}
           onSelect={onSelectGroup}
         />
       </div>
       <div className={'notes-pane' + (mobileMode && mobileView === 'list' ? ' mobile-hidden' : '')}>
         <NotesPanel
-          key={selectedId || 'none'}
-          group={selectedGroup}
-          notes={selectedNotes}
+          key={activeGroupId || 'none'}
+          group={activeGroup}
+          notes={activeNotes}
           onAddNote={addNote}
           showBack={mobileMode}
           onBack={() => setMobileView('list')}

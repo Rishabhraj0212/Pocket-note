@@ -32,6 +32,22 @@ export function saveNotesMap(map) {
   writeJson(NOTES_KEY, map)
 }
 
+export function getGroups() {
+  return loadGroups()
+}
+
+export function setGroups(list) {
+  saveGroups(list)
+}
+
+export function getNotesIndex() {
+  return loadNotesMap()
+}
+
+export function setNotesIndex(idx) {
+  saveNotesMap(idx)
+}
+
 export function generateId() {
   return Math.random().toString(36).slice(2) + Date.now().toString(36)
 }
