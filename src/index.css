@@ -76,12 +76,12 @@ body {
 
 .group-item.selected {
   background: #dcdcdc;
-  border-radius: 0 999px 999px 0;
+  border-radius: 12px;
 }
 
 .group-item:hover {
   background: #efefef;
-  border-radius: 0 999px 999px 0;
+  border-radius: 12px;
 }
 
 .avatar {
@@ -96,11 +96,11 @@ body {
   flex: 0 0 auto;
 }
 
-.avatar.small {
-  width: 46px;
-  height: 46px;
-  font-size: 16px;
-}
+/* .avatar.small {
+  width: 40px;
+  height: 40px;
+  font-size: 14px;
+} */
 
 .group-name {
   font-size: 16px;
@@ -114,6 +114,8 @@ body {
 .notes {
   min-width: 0;
   height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .notes-empty {
@@ -171,18 +173,18 @@ body {
 }
 
 .notes-header {
-  height: 98px;
+  height: 59px;
   background: #001f8b;
   color: #ffffff;
   display: flex;
   align-items: center;
-  padding: 0 40px;
+  padding: 0 32px;
 }
 
 .header-chip {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .back-btn {
@@ -197,9 +199,9 @@ body {
 
 .notes-list {
   background: var(--right-bg);
-  height: calc(100% - 98px - 210px);
+  flex: 1;
   overflow: auto;
-  padding: 28px 38px;
+  padding: 28px 24px;
 }
 
 .note {
@@ -442,9 +444,9 @@ body {
   }
 
   .avatar.small {
-    width: 34px;
-    height: 34px;
-    font-size: 12px;
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
   }
 
   .notes-title {

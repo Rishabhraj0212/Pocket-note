@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { computeInitials } from '../storage'
 import emptyArt from '../assets/image-removebg-preview 1.png'
+import lockIcon from '../assets/Vector (1).png';
 
 export default function NotesPanel({ group, notes, onAddNote, showBack, onBack }) {
   const [text, setText] = useState('')
@@ -41,10 +42,17 @@ export default function NotesPanel({ group, notes, onAddNote, showBack, onBack }
             Use Pocket Notes on up to 4 linked devices and 1 mobile phone.
           </p>
         </div>
-        <div className="empty-lock">
-          <span className="lock-icon" aria-hidden="true">{'\u{1F512}'}</span>
-          <span>end-to-end encrypted</span>
-        </div>
+          <div className="empty-lock">
+<img
+  src={lockIcon}
+  alt="Lock icon"
+  className="lock-icon"
+  width={20}
+  height={20}
+  style={{ verticalAlign: 'middle', marginRight: '6px' }}
+/>
+            <span>end-to-end encrypted</span>
+          </div>
       </div>
     )
   }
@@ -92,7 +100,9 @@ export default function NotesPanel({ group, notes, onAddNote, showBack, onBack }
           onClick={send}
           aria-label="Send"
         >
-          {'>'}
+         <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M2 21L23 12L2 3V10L17 12L2 14V21Z" />
+  </svg>
         </button>
       </div>
     </div>
